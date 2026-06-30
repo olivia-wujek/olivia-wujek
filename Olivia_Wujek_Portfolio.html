@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olivia Wujek · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --indigo: #252060;
+    --slate: #7A8FA6;
+    --black: #111111;
+    --mid: #555555;
+    --light: #888888;
+    --rule: #D8DFE8;
+    --bg: #FAFAFA;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 48px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 100;
+  }
+
+  nav .name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.12em;
+    color: var(--indigo);
+    text-transform: uppercase;
+  }
+
+  nav .links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  nav .links a {
+    font-size: 13px;
+    color: var(--light);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+
+  nav .links a:hover { color: var(--indigo); }
+
+  /* HERO */
+  .hero {
+    background: var(--white);
+    padding: 96px 48px 80px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    color: var(--indigo);
+    line-height: 1.1;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+
+  .hero-rule {
+    width: 48px;
+    height: 3px;
+    background: var(--slate);
+    margin-bottom: 28px;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--mid);
+    max-width: 620px;
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--rule);
+    flex-wrap: wrap;
+  }
+
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--indigo);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--light);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section + .section {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 40px;
+  }
+
+  /* CASE STUDIES */
+  .case {
+    margin-bottom: 72px;
+  }
+
+  .case:last-child { margin-bottom: 0; }
+
+  .case-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .case-company {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+
+  .case h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--indigo);
+    font-weight: 400;
+    margin-bottom: 20px;
+    line-height: 1.25;
+  }
+
+  .case-meta {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--slate);
+    background: #EEF1F5;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  .case-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    margin-top: 28px;
+  }
+
+  @media (max-width: 680px) {
+    .case-body { grid-template-columns: 1fr; gap: 28px; }
+    nav { padding: 0 24px; }
+    .hero, .section { padding-left: 24px; padding-right: 24px; }
+    .hero-stats { gap: 28px; }
+  }
+
+  .case-col h3 {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 12px;
+  }
+
+  .case-col p, .case-col li {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .case-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .case-col ul li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 8px;
+  }
+
+  .case-col ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 11px;
+    width: 5px;
+    height: 1px;
+    background: var(--slate);
+  }
+
+  .result-pill {
+    display: inline-block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--indigo);
+    margin-bottom: 4px;
+  }
+
+  .result-label {
+    font-size: 12px;
+    color: var(--light);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .case-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+    margin: 56px 0;
+  }
+
+  /* HOW I THINK */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 680px) {
+    .pillars { grid-template-columns: 1fr; }
+  }
+
+  .pillar {
+    padding: 28px 0;
+    border-top: 2px solid var(--indigo);
+  }
+
+  .pillar h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--indigo);
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .pillar p {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--indigo);
+    padding: 72px 48px;
+    text-align: center;
+  }
+
+  .contact-section h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+    color: var(--white);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .contact-section p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 32px;
+  }
+
+  .contact-links {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-links a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 2px;
+    letter-spacing: 0.04em;
+    transition: border-color 0.2s;
+  }
+
+  .contact-links a:hover { border-color: var(--white); }
+
+  .dot { color: var(--slate); margin: 0 4px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="name">Olivia Wujek</span>
+  <ul class="links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Marketing & Merchandising Strategy</div>
+  <h1>Where product intuition meets marketing precision.</h1>
+  <div class="hero-rule"></div>
+  <p>I'm a marketing and merchandising leader with 6+ years building businesses at the intersection of product, data, and brand, at Amazon (Shopbop) and Gap.</p>
+  <p>I think in systems, move fast on data, and care deeply about the customer behind every decision.</p>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">$102M</div>
+      <div class="stat-label">Vendor portfolio managed</div>
+    </div>
+    <div>
+      <div class="stat-num">+50%</div>
+      <div class="stat-label">YoY ad sales growth</div>
+    </div>
+    <div>
+      <div class="stat-num">$60M</div>
+      <div class="stat-label">Merchant business owned</div>
+    </div>
+    <div>
+      <div class="stat-num">+30%</div>
+      <div class="stat-label">Prime Day YoY growth</div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="section" id="work">
+  <div class="section-label">Selected Work</div>
+
+  <!-- CASE 1: PRIME DAY -->
+  <div class="case">
+    <div class="case-header">
+      <span class="case-company">Amazon · Shopbop</span>
+    </div>
+    <h2>Leading Prime Day from strategy to live execution</h2>
+    <div class="case-meta">
+      <span class="tag">Retail Media</span>
+      <span class="tag">Event Strategy</span>
+      <span class="tag">Performance Marketing</span>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <h3>The challenge</h3>
+        <p>Prime Day is Amazon's biggest tentpole event: high stakes, compressed timeline, real-time decision-making required. Shopbop needed to outperform a fragmented org with a lean team and no room for error.</p>
+        <br>
+        <h3>What I did</h3>
+        <ul>
+          <li>Sole owner of Prime Day end-to-end (a scope previously held by two or more people), spanning deals, advertising, promotions, merchandising, and creative direction</li>
+          <li>Owned deal sourcing, execution, and real-time optimization across all tentpole moments simultaneously</li>
+          <li>Directed creative across all channels, selecting assets, guiding brand store layout, and ensuring visual alignment with Shopbop DTC</li>
+          <li>Deployed advertising, promotional, and merchandising levers in coordination during the live event</li>
+          <li>Applied a more strategic lens to style and creative inclusion, prioritizing high-conversion inventory over volume</li>
+          <li>Made real-time optimization calls throughout based on live performance data</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h3>The result</h3>
+        <div class="result-pill">+30% YoY</div>
+        <span class="result-label">in Prime Day sales</span>
+        <p>Outpaced broader org performance. The event became a proof point for a more coordinated, data-led approach to tentpole moments that I then applied across all major seasonal events.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-divider"></div>
+
+  <!-- CASE 2: SEASONAL EVENTS -->
+  <div class="case">
+    <div class="case-header">
+      <span class="case-company">Amazon · Shopbop</span>
+    </div>
+    <h2>Building a seasonal event engine from the ground up</h2>
+    <div class="case-meta">
+      <span class="tag">Campaign Strategy</span>
+      <span class="tag">Merchandising</span>
+      <span class="tag">Creator Marketing</span>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <h3>The challenge</h3>
+        <p>Shopbop's seasonal events required a single owner who could coordinate across merchandising, marketing, and creator support simultaneously while driving increasingly ambitious performance targets. I took full ownership of all major seasonal moments and built a repeatable, high-performance model.</p>
+        <br>
+        <h3>What I did</h3>
+        <ul>
+          <li>Owned all major seasonal events and deal moments end-to-end</li>
+          <li>Managed onsite and offsite placements, merchandising strategy, and creator support</li>
+          <li>Partnered with Shopbop DTC team on creative to ensure brand consistency across channels</li>
+          <li>Introduced net-new strategic style inclusion framework, moving from reactive to proactive curation</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h3>The result</h3>
+        <div class="result-pill">Triple-digit</div>
+        <span class="result-label">YoY sales growth, Mother's Day</span>
+        <p>The new approach to style inclusion and coordinated channel activation delivered outsized results across every major event. What started as a reactive process became a repeatable strategic playbook.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-divider"></div>
+
+  <!-- CASE 3: GAP LINE PLAN -->
+  <div class="case">
+    <div class="case-header">
+      <span class="case-company">Gap Inc.</span>
+    </div>
+    <h2>Architecting a seasonal line plan from trend to shelf</h2>
+    <div class="case-meta">
+      <span class="tag">Merchandising Strategy</span>
+      <span class="tag">Trend Analysis</span>
+      <span class="tag">Assortment Planning</span>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <h3>The challenge</h3>
+        <p>As Global Merchant at Gap, I was responsible for a $60M business across 200+ items per quarter. Every season began with a blank slate, and the decisions I made about slot allocation and style direction shaped what the brand brought to market.</p>
+        <br>
+        <h3>What I did</h3>
+        <ul>
+          <li>Built cross-channel trend analyses tracking direct and aspirational competitors through a customer lens</li>
+          <li>Determined slot allocation across product categories based on budget, company direction, historical performance, and trend signals</li>
+          <li>Filled each slot with style decisions informed by data, market research, and consumer insight testing</li>
+          <li>Presented completed line plans to design and leadership as a formal product lifecycle milestone; design built from my plan</li>
+          <li>Managed MOQ compliance and developed creative solutions when production targets were at risk</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h3>The result</h3>
+        <div class="result-pill">+20% YoY</div>
+        <span class="result-label">Toddler Girl business growth</span>
+        <div class="result-pill">+30% YoY</div>
+        <span class="result-label">margin growth in test categories</span>
+        <div class="result-pill">140bps</div>
+        <span class="result-label">increase in market share</span>
+        <p>A disciplined, data-informed approach to assortment planning delivered consistent growth across categories and seasons.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="case-divider"></div>
+
+  <!-- CASE 4: CSM -->
+  <div class="case">
+    <div class="case-header">
+      <span class="case-company">Amazon · Shopbop</span>
+    </div>
+    <h2>Growing a $102M vendor portfolio through operational and strategic excellence</h2>
+    <div class="case-meta">
+      <span class="tag">Vendor Strategy</span>
+      <span class="tag">Inventory Planning</span>
+      <span class="tag">Marketplace Operations</span>
+      <span class="tag">Catalog Optimization</span>
+    </div>
+    <div class="case-body">
+      <div class="case-col">
+        <h3>The challenge</h3>
+        <p>As Senior Customer Success Manager at Shopbop, I owned the strategic business relationship for 5 vendors representing $102M in annual revenue. In Q2 2024, I also onboarded 3 net-new key accounts representing $68M in acquisition — while simultaneously serving as the org's inaugural Variations SME.</p>
+        <br>
+        <h3>What I did</h3>
+        <ul>
+          <li>Led strategic business planning and execution across a $102M vendor portfolio</li>
+          <li>Managed full onboarding for 3 net-new accounts, standing up operational infrastructure and driving immediate performance improvements</li>
+          <li>Developed and executed inventory planning strategies to optimize confirmation rates and reduce out-of-stock risk</li>
+          <li>Built and executed deal strategies that drove outsized revenue from promotional events</li>
+          <li>Served as inaugural Variations SME for the org, leading PDP and catalog audits across 1,500+ styles in my personal portfolio and providing technical guidance to CSM teams across the broader organization</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h3>The result</h3>
+        <div class="result-pill">+13% QoQ</div>
+        <span class="result-label">topline growth in Q3 following Q2 onboarding</span>
+        <div class="result-pill">+1,120bps</div>
+        <span class="result-label">improvement in confirmation rate</span>
+        <div class="result-pill">+420%</div>
+        <span class="result-label">deals-attributed revenue growth</span>
+        <p>By combining inventory planning discipline with aggressive deal strategy and catalog optimization, I turned a complex onboarding quarter into one of the strongest growth periods across the portfolio.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- HOW I THINK -->
+<div class="section" id="approach" style="background: var(--white);">
+  <div class="section-label">How I think</div>
+  <div class="pillars">
+    <div class="pillar">
+      <h3>Strategy before execution</h3>
+      <p>I build the structure first: whether that's a slot architecture, a media plan, or a go-to-market framework, then fill it with decisions informed by data, trends, and customer insight.</p>
+    </div>
+    <div class="pillar">
+      <h3>Customer through every lens</h3>
+      <p>Every assortment decision, every campaign, every deal I've sourced has been filtered through one question: does this resonate with who we're building for? Trends only matter if the customer is ready for them.</p>
+    </div>
+    <div class="pillar">
+      <h3>Systems that scale</h3>
+      <p>I build tools and processes that outlast me: AI-powered workflows, consolidated reporting, SOPs, and playbooks that make teams faster and smarter long after I've moved on.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <h2>Let's talk.</h2>
+  <p>Open to marketing, merchandising, and product roles; ideally somewhere with a strong team and room to make a real impact.</p>
+  <div class="contact-links">
+    <a href="mailto:oliviawujek@gmail.com">oliviawujek@gmail.com</a>
+    <span class="dot">·</span>
+    <a href="https://linkedin.com/in/oliviawujek" target="_blank">LinkedIn</a>
+    <span class="dot">·</span>
+    <a href="Olivia_Wujek_Resume.pdf" target="_blank">Download Resume</a>
+  </div>
+</div>
+
+</body>
+</html>
